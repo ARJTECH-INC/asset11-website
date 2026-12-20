@@ -1,0 +1,52 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+
+const keyBenefits = [
+  {
+    title: 'Low-Deposit Options (5%–10%)',
+    description: 'Access 90% and 95% LTV mortgages, including government-backed schemes and family-assisted products where eligible.',
+  },
+  {
+    title: 'Agreement in Principle (AIP)',
+    description: 'Secure a fast AIP so you know your realistic budget and can make confident offers with estate agents.',
+  },
+  {
+    title: 'First-Time Buyer SDLT Guidance',
+    description: 'Understand current England & Northern Ireland Stamp Duty relief thresholds and factor upfront costs into your plan.',
+  },
+  {
+    title: 'Step-by-Step Application Support',
+    description: 'We handle lender paperwork, liaise with solicitors and valuers, and keep you updated through to completion.',
+  },
+];
+
+const faqItems = [
+  {
+    question: 'What is the minimum deposit I need as a first-time buyer?',
+    answer: 'Most first-time buyer mortgages require at least a 5% deposit (95% Loan-to-Value), though a 10% or 15% deposit typically unlocks lower interest rates and wider lender choice.',
+  },
+  {
+    question: 'Can I use a gifted deposit from family?',
+    answer: 'Yes. Many UK lenders accept gifted deposits from parents or close family members, provided the donor signs a gifted deposit declaration confirming the funds are not a loan.',
+  },
+  {
+    question: 'How long does a first-time buyer mortgage take to arrange?',
+    answer: 'An Agreement in Principle can often be arranged within 24–48 hours. Once an offer is accepted, a full mortgage offer typically takes 2 to 4 weeks, depending on the lender and valuation.',
+  },
+  {
+    question: 'Do first-time buyers pay Stamp Duty in England and Northern Ireland?',
+    answer: 'First-time buyers pay 0% Stamp Duty on the first £300,000 of a property’s purchase price, and 5% on the portion between £300,001 and £500,000. If the property costs over £500,000, standard residential rates apply.',
+  },
+];
+---
+
+<ServicePage
+  title="First-Time Buyer Mortgages"
+  subtitle="Clear, supportive advice to help you secure your first home with confidence."
+  heroIntro="Buying your first property is a major milestone. We help you compare 90%–95% LTV deals, navigate affordability checks, and manage every stage from Agreement in Principle to keys in hand. Your home may be repossessed if you do not keep up repayments on your mortgage."
+  category="First-Time Buyer"
+  keyBenefits={keyBenefits}
+  faqItems={faqItems}
+  seoTitle="First-Time Buyer Mortgages | Asset 11"
+  seoDescription="Independent UK first-time buyer mortgage advice. Compare 5% and 10% deposit mortgages, get an Agreement in Principle, and understand Stamp Duty relief."
+/>

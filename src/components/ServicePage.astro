@@ -1,0 +1,253 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+export interface BenefitItem {
+  title: string;
+  description?: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  title: string;
+  subtitle: string;
+  heroIntro: string;
+  keyBenefits: Array<BenefitItem | string>;
+  faqItems: FaqItem[];
+  seoTitle?: string;
+  seoDescription?: string;
+  category?: string;
+}
+
+const {
+  title,
+  subtitle,
+  heroIntro,
+  keyBenefits = [],
+  faqItems = [],
+  seoTitle = `${title} | Asset 11`,
+  seoDescription = subtitle,
+  category = 'Independent UK Advice',
+} = Astro.props;
+---
+
+<Layout title={seoTitle} description={seoDescription}>
+  <!-- Hero Banner -->
+  <section class="relative overflow-hidden bg-brand-forest text-white">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(200,162,83,0.14),transparent_55%)] pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-gold ring-1 ring-white/15">
+          {category}
+        </span>
+        <h1 class="mt-5 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+          {title}
+        </h1>
+        <p class="mt-4 text-lg sm:text-xl text-white/85 leading-relaxed">
+          {subtitle}
+        </p>
+        <p class="mt-6 text-base text-white/75 leading-relaxed max-w-2xl">
+          {heroIntro}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content + Sidebar -->
+  <section class="py-14 lg:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Left / Main Column -->
+        <div class="lg:col-span-8 space-y-14">
+          <!-- Key Benefits -->
+          {keyBenefits.length > 0 && (
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-bold text-brand-forest tracking-tight">
+                Key Benefits
+              </h2>
+              <p class="mt-2 text-brand-muted">
+                Tailored, whole-of-market guidance designed around your circumstances.
+              </p>
+
+              <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {keyBenefits.map((benefit) => {
+                  const itemTitle = typeof benefit === 'string' ? benefit : benefit.title;
+                  const itemDesc = typeof benefit === 'string' ? undefined : benefit.description;
+                  return (
+                    <div class="rounded-xl border border-gray-200 bg-brand-surface p-6 transition-shadow hover:shadow-sm">
+                      <div class="flex items-start gap-3.5">
+                        <span class="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-green/10 text-brand-green">
+                          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+                          </svg>
+                        </span>
+                        <div>
+                          <h3 class="text-base font-semibold text-brand-forest">
+                            {itemTitle}
+                          </h3>
+                          {itemDesc && (
+                            <p class="mt-1.5 text-sm text-brand-muted leading-relaxed">
+                              {itemDesc}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          <!-- Optional Page-Specific Slot -->
+          <slot />
+
+          <!-- FAQs -->
+          {faqItems.length > 0 && (
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-bold text-brand-forest tracking-tight">
+                Frequently Asked Questions
+              </h2>
+              <div class="mt-6 divide-y divide-gray-200 rounded-xl border border-gray-200 bg-white">
+                {faqItems.map((faq) => (
+                  <details class="group p-6">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left font-semibold text-brand-forest">
+                      <span>{faq.question}</span>
+                      <svg
+                        class="h-5 w-5 shrink-0 text-brand-muted transition-transform duration-200 group-open:rotate-180"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                      </svg>
+                    </summary>
+                    <p class="mt-3 text-sm sm:text-base text-brand-muted leading-relaxed">
+                      {faq.answer}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        <!-- Right / Sticky Sidebar Quick-Enquiry Form -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-28">
+          <div class="rounded-2xl border border-gray-200 bg-brand-surface p-6 sm:p-7 shadow-xs">
+            <h2 class="text-xl font-bold text-brand-forest">Quick Enquiry</h2>
+            <p class="mt-1.5 text-sm text-brand-muted">
+              Speak with an independent adviser about {title.toLowerCase()}.
+            </p>
+
+            <form id="service-quick-enquiry" class="mt-6 space-y-4">
+              <input type="hidden" name="service" value={title} />
+
+              <!-- Honeypot -->
+              <div class="hidden" aria-hidden="true">
+                <label for="sq-website">Website</label>
+                <input id="sq-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div>
+                <label for="sq-name" class="block text-sm font-medium text-brand-ink">
+                  Full Name
+                </label>
+                <input
+                  id="sq-name"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="Jane Smith"
+                  class="mt-1.5 w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-brand-ink placeholder:text-gray-400 focus:border-brand-green focus:outline-none focus:ring-2 focus:ring-brand-green/20"
+                />
+              </div>
+
+              <div>
+                <label for="sq-phone" class="block text-sm font-medium text-brand-ink">
+                  Phone Number
+                </label>
+                <input
+                  id="sq-phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  placeholder="07882 285736"
+                  class="mt-1.5 w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-brand-ink placeholder:text-gray-400 focus:border-brand-green focus:outline-none focus:ring-2 focus:ring-brand-green/20"
+                />
+              </div>
+
+              <div>
+                <label for="sq-email" class="block text-sm font-medium text-brand-ink">
+                  Email Address
+                </label>
+                <input
+                  id="sq-email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="jane@example.co.uk"
+                  class="mt-1.5 w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-brand-ink placeholder:text-gray-400 focus:border-brand-green focus:outline-none focus:ring-2 focus:ring-brand-green/20"
+                />
+              </div>
+
+              <div>
+                <label for="sq-message" class="block text-sm font-medium text-brand-ink">
+                  How can we help?
+                </label>
+                <textarea
+                  id="sq-message"
+                  name="message"
+                  rows="3"
+                  placeholder="Briefly tell us about your requirements..."
+                  class="mt-1.5 w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-brand-ink placeholder:text-gray-400 focus:border-brand-green focus:outline-none focus:ring-2 focus:ring-brand-green/20"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full rounded-lg bg-brand-green px-4 py-3 text-sm font-semibold text-white shadow-xs hover:bg-brand-green-hover transition-colors cursor-pointer"
+              >
+                Request a Callback
+              </button>
+
+              <p
+                id="sq-status"
+                class="hidden rounded-lg bg-brand-green/10 p-3 text-xs font-medium text-brand-green"
+                role="status"
+              >
+                Thank you. Your enquiry has been received and an adviser will be in touch shortly.
+              </p>
+            </form>
+
+            <div class="mt-6 border-t border-gray-200 pt-5 text-xs text-brand-muted space-y-2">
+              <p class="font-semibold text-brand-forest">Prefer to talk now?</p>
+              <p>
+                Call, SMS, or WhatsApp us on{' '}
+                <a href="tel:07882285736" class="font-semibold text-brand-green hover:underline">
+                  07882285736
+                </a>
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const form = document.getElementById('service-quick-enquiry') as HTMLFormElement | null;
+  const status = document.getElementById('sq-status');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    if (data.get('website')) return;
+    form.reset();
+    status?.classList.remove('hidden');
+  });
+</script>

@@ -1,0 +1,70 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+
+const keyBenefits = [
+  {
+    title: 'Level Term Life Insurance',
+    description:
+      'Pays out a fixed lump sum if you pass away during the policy term, ideal for protecting your family’s living costs or an interest-only mortgage.',
+  },
+  {
+    title: 'Decreasing Term Life Insurance',
+    description:
+      'The payout reduces over time broadly in line with a repayment mortgage, making it a cost-effective way to clear your home loan.',
+  },
+  {
+    title: 'Single or Joint Policies',
+    description:
+      'Choose individual cover for each partner or a joint policy that pays out on the first death, tailored to your household budget.',
+  },
+  {
+    title: 'Terminal Illness Benefit Included',
+    description:
+      'Most UK policies include terminal illness cover at no extra cost, paying out early if you are diagnosed with a life expectancy of less than 12 months.',
+  },
+  {
+    title: 'Trust Planning Guidance',
+    description:
+      'We can help you place your policy in trust so the payout goes directly to your beneficiaries without waiting for probate or adding to your estate.',
+  },
+  {
+    title: 'Whole-of-Market Comparison',
+    description:
+      'We compare leading UK insurers on your behalf to secure competitive premiums, including options for non-smokers and tailored underwriting.',
+  },
+];
+
+const faqItems = [
+  {
+    question: 'What is the difference between level and decreasing term life insurance?',
+    answer:
+      'Level term cover pays out the same fixed amount throughout the policy, which is suited to family income protection or interest-only mortgages. Decreasing term cover reduces over time, usually to match a repayment mortgage, and typically costs less.',
+  },
+  {
+    question: 'Should I choose a joint policy or two single policies?',
+    answer:
+      'A joint policy is often slightly cheaper, but it only pays out once (usually on the first death) and then ends. Two single policies provide separate cover for each person, meaning both could pay out if needed.',
+  },
+  {
+    question: 'How long should my life insurance term be?',
+    answer:
+      'Your term should usually match the length of your biggest financial commitment—such as until your mortgage is repaid or until your children are financially independent.',
+  },
+  {
+    question: 'Are life insurance payouts subject to Inheritance Tax in the UK?',
+    answer:
+      'If a policy is not written in trust, the payout forms part of your estate and could be subject to Inheritance Tax. Writing your policy in trust is usually free and helps ensure your loved ones receive the money quickly.',
+  },
+];
+---
+
+<ServicePage
+  title="Traditional Life Insurance"
+  subtitle="Level & Decreasing Term Life Insurance to protect your family, mortgage, and loved ones’ financial future."
+  heroIntro="Whether you want to clear a repayment mortgage or leave a tax-efficient lump sum for your family, we compare leading UK insurers to find the right level or decreasing term cover for your budget."
+  category="Protection & Insurance"
+  keyBenefits={keyBenefits}
+  faqItems={faqItems}
+  seoTitle="Traditional Life Insurance (Level & Decreasing Term) | Asset 11"
+  seoDescription="Independent UK advice on level and decreasing term life insurance. Protect your mortgage and family with whole-of-market comparisons from Asset 11."
+/>

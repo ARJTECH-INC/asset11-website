@@ -1,0 +1,65 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+
+const keyBenefits = [
+  {
+    title: 'Buildings Insurance',
+    description:
+      'Covers the physical structure of your home—including walls, roof, permanent fixtures, and outbuildings—against fire, flood, storm, and subsidence.',
+  },
+  {
+    title: 'Contents Insurance',
+    description:
+      'Protects your belongings, furniture, electronics, and valuables against theft, fire, and water damage, with options for accidental damage.',
+  },
+  {
+    title: 'Combined Policy Savings',
+    description:
+      'Bundle buildings and contents together for streamlined administration and often lower overall premiums.',
+  },
+  {
+    title: 'Mortgage Lender Compliant',
+    description:
+      'Buildings insurance is a requirement for almost all UK mortgages. We ensure your cover meets your lender’s conditions from exchange of contracts.',
+  },
+  {
+    title: 'Optional Add-Ons',
+    description:
+      'Tailor your policy with personal possessions cover away from home, family legal expenses, and home emergency assistance.',
+  },
+];
+
+const faqItems = [
+  {
+    question: 'Do I need both buildings and contents insurance?',
+    answer:
+      'If you own a freehold property with a mortgage, buildings insurance is mandatory. Contents insurance is optional but strongly recommended to protect your belongings. If you rent or own a leasehold flat, the landlord or freeholder usually arranges buildings cover, so you may only need contents insurance.',
+  },
+  {
+    question: 'Should I insure my home for its market value or rebuild cost?',
+    answer:
+      'Buildings insurance is based on the rebuild cost—the amount it would take to reconstruct your home from scratch—not its market sale price. Your mortgage valuation or the BCIS rebuild calculator can help determine this figure.',
+  },
+  {
+    question: 'When should my buildings insurance start when buying a house?',
+    answer:
+      'In England and Wales, you are usually responsible for insuring the property from the moment you exchange contracts, not when you complete. We help ensure your policy is active on the right date.',
+  },
+  {
+    question: 'Does home insurance cover accidental damage?',
+    answer:
+      'Standard policies do not always include accidental damage (such as spilling paint on a carpet or putting a foot through the loft ceiling), but it can usually be added to both buildings and contents cover.',
+  },
+];
+---
+
+<ServicePage
+  title="Building and Contents Insurance"
+  subtitle="Comprehensive protection for your home’s structure and the belongings inside it."
+  heroIntro="Whether you are buying your first home, remortgaging, or reviewing your renewal, we help you compare Defaqto-rated UK buildings and contents policies tailored to your property."
+  category="Protection & Insurance"
+  keyBenefits={keyBenefits}
+  faqItems={faqItems}
+  seoTitle="Building and Contents Insurance UK | Asset 11"
+  seoDescription="Compare UK buildings and contents insurance with Asset 11. Mortgage-compliant home insurance tailored to your property and belongings."
+/>

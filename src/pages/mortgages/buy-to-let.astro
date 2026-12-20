@@ -1,0 +1,52 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+
+const keyBenefits = [
+  {
+    title: 'Personal & Limited Company (SPV)',
+    description: 'Compare buy-to-let mortgages whether you are purchasing in your personal name or through a Special Purpose Vehicle limited company.',
+  },
+  {
+    title: 'ICR & Stress-Test Navigation',
+    description: 'We match your expected rental yield against lender Interest Coverage Ratio (ICR) calculations to maximise borrowing.',
+  },
+  {
+    title: 'Portfolio & HMO Lending',
+    description: 'Specialist solutions for landlords with four or more mortgaged properties, Houses in Multiple Occupation (HMOs), and multi-unit blocks.',
+  },
+  {
+    title: 'Interest-Only & Repayment Options',
+    description: 'Structure your buy-to-let borrowing to suit your cash-flow goals and long-term investment strategy.',
+  },
+];
+
+const faqItems = [
+  {
+    question: 'What deposit do I need for a UK buy-to-let mortgage?',
+    answer: 'Most buy-to-let lenders require a minimum deposit of 20% to 25% (75%–80% LTV). Higher deposits can open up more competitive interest rates and easier rental stress-test passes.',
+  },
+  {
+    question: 'How is buy-to-let affordability calculated?',
+    answer: 'Lenders primarily assess the expected monthly rental income against the mortgage interest using an Interest Coverage Ratio (ICR)—commonly 125% to 145% at a stressed interest rate—alongside your personal tax band.',
+  },
+  {
+    question: 'Should I buy in my personal name or a limited company?',
+    answer: 'This depends on your tax position and long-term plans. While we can source mortgages for both personal and SPV limited company purchases, we recommend speaking with a qualified tax adviser or accountant regarding tax implications.',
+  },
+  {
+    question: 'Are buy-to-let mortgages regulated by the FCA?',
+    answer: 'Most standard buy-to-let mortgages are not regulated by the FCA, unless the property is let to a close family member (regulated buy-to-let). We will always clarify the regulatory status of your mortgage.',
+  },
+];
+---
+
+<ServicePage
+  title="Buy-to-Let Mortgages"
+  subtitle="Specialist mortgage advice for first-time landlords, portfolio investors, and limited company SPVs."
+  heroIntro="Finding the right buy-to-let mortgage means balancing interest rates, arrangement fees, and lender rental stress tests. We search the market for personal and limited company buy-to-let deals tailored to your investment. Your property may be repossessed if you do not keep up repayments on your mortgage."
+  category="Buy-to-Let"
+  keyBenefits={keyBenefits}
+  faqItems={faqItems}
+  seoTitle="Buy-to-Let Mortgages | Asset 11"
+  seoDescription="UK buy-to-let mortgage advice for individual landlords, limited company SPVs, HMOs, and portfolio investors."
+/>

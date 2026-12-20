@@ -1,0 +1,60 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+
+const keyBenefits = [
+  {
+    title: 'Whole-of-Market Access',
+    description: 'We compare deals from across high-street banks, building societies, and specialist UK lenders to find a mortgage suited to your needs.',
+  },
+  {
+    title: 'First-Time Buyers & Home Movers',
+    description: 'Clear guidance on deposits, Agreement in Principle (AIP), Stamp Duty, and lender affordability criteria.',
+  },
+  {
+    title: 'Remortgaging & Product Transfers',
+    description: 'Review your options before your current deal ends so you avoid moving onto a lender’s Standard Variable Rate (SVR).',
+  },
+  {
+    title: 'Buy-to-Let & Portfolio Landlords',
+    description: 'Tailored advice for individual landlords and limited company SPV structures, including ICR stress-test navigation.',
+  },
+  {
+    title: 'Specialist & Adverse Credit',
+    description: 'Access to specialist underwriters if you have missed payments, defaults, CCJs, or complex self-employed income.',
+  },
+  {
+    title: 'Later Life & Equity Release',
+    description: 'Carefully regulated advice on lifetime mortgages and later-life borrowing, with full consideration of alternatives.',
+  },
+];
+
+const faqItems = [
+  {
+    question: 'Why use an independent UK mortgage broker instead of going directly to a bank?',
+    answer: 'A high-street bank can only offer its own products. As an independent whole-of-market broker, we assess your income, credit profile, and property type against dozens of lenders—including intermediary-only lenders—to find competitive rates and criteria that fit.',
+  },
+  {
+    question: 'How much can I borrow for a UK mortgage?',
+    answer: 'Most UK lenders offer between 4.5x and 5x your annual income, though this depends on your outgoings, credit commitments, deposit size, and lender stress-testing. You can get an instant estimate using our online borrowing calculator.',
+  },
+  {
+    question: 'When should I speak to a mortgage adviser?',
+    answer: 'Ideally 3 to 6 months before you plan to buy or before your current fixed or tracker rate expires. Getting an Agreement in Principle (AIP) early helps you budget accurately and shows estate agents you are a serious buyer.',
+  },
+  {
+    question: 'Are your mortgage recommendations regulated?',
+    answer: 'Yes. UK residential mortgage advice is regulated by the Financial Conduct Authority (FCA). We provide clear, written suitability recommendations and explain all fees, rates, and risks before you commit.',
+  },
+];
+---
+
+<ServicePage
+  title="UK Mortgage Advice"
+  subtitle="Whole-of-market mortgage guidance tailored to your circumstances, from first-time purchases to specialist lending."
+  heroIntro="Whether you are stepping onto the property ladder, moving home, remortgaging, or building a buy-to-let portfolio, Asset 11 provides clear, independent UK mortgage advice. Your home may be repossessed if you do not keep up repayments on your mortgage."
+  category="Mortgages Overview"
+  keyBenefits={keyBenefits}
+  faqItems={faqItems}
+  seoTitle="UK Mortgage Advice & Services | Asset 11"
+  seoDescription="Independent whole-of-market UK mortgage advice for first-time buyers, home movers, remortgaging, buy-to-let, equity release, and adverse credit."
+/>

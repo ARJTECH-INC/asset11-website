@@ -1,0 +1,60 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+
+const keyBenefits = [
+  {
+    title: 'Guaranteed Acceptance (Ages 50–80+)',
+    description:
+      'If you are a UK resident within the eligible age range, acceptance is guaranteed with no medical exams or health questionnaires required.',
+  },
+  {
+    title: 'Fixed Monthly Premiums',
+    description:
+      'Your monthly payments are fixed from day one and will never increase, making it easy to budget on a pension or fixed income.',
+  },
+  {
+    title: 'Help Towards Funeral & Final Costs',
+    description:
+      'Leave a dedicated lump sum to help your loved ones cover rising UK funeral expenses, clear small debts, or leave a thoughtful gift.',
+  },
+  {
+    title: 'Optional Funeral Benefit Contributions',
+    description:
+      'Some UK providers offer an extra contribution towards funeral costs if you choose to link your payout with a nominated funeral director.',
+  },
+  {
+    title: 'Clear Comparison Against Standard Cover',
+    description:
+      'If you are in good health, we will also check whether a standard medically underwritten policy could offer you better value.',
+  },
+];
+
+const faqItems = [
+  {
+    question: 'Is there a waiting period before full cover starts?',
+    answer:
+      'Yes. Most UK Over 50s plans have a 12 or 24-month initial waiting period. If you pass away from natural causes during this time, premiums paid are usually refunded (sometimes with interest). Accidental death is normally covered from day one.',
+  },
+  {
+    question: 'Could I pay in more than the policy pays out?',
+    answer:
+      'Depending on how long you live, it is possible for total premiums paid to exceed the fixed cash sum. Some insurers cap premiums at age 90 or 95 while keeping your cover active—we will highlight these terms clearly.',
+  },
+  {
+    question: 'Should I choose Over 50s cover or standard life insurance?',
+    answer:
+      'Over 50s cover is ideal if you have pre-existing health conditions and want guaranteed acceptance. However, if you are in relatively good health, a standard life insurance policy often provides a higher payout for the same monthly cost.',
+  },
+];
+---
+
+<ServicePage
+  title="Over 50s Cover"
+  subtitle="Guaranteed acceptance life insurance with fixed premiums and no medical questions."
+  heroIntro="Designed for UK residents aged 50 and over, Over 50s cover offers a straightforward way to leave a fixed cash sum for funeral costs or loved ones—with no medicals required."
+  category="Protection & Insurance"
+  keyBenefits={keyBenefits}
+  faqItems={faqItems}
+  seoTitle="Over 50s Life Insurance Cover UK | Asset 11"
+  seoDescription="Compare UK Over 50s life insurance with guaranteed acceptance and fixed monthly premiums. Independent guidance from Asset 11."
+/>

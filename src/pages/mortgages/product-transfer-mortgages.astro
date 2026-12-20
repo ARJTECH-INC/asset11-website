@@ -1,0 +1,48 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+
+const keyBenefits = [
+  {
+    title: 'Fast, Streamlined Switching',
+    description: 'Stay with your existing lender on a new fixed or tracker rate—often with no new affordability checks or legal work required.',
+  },
+  {
+    title: 'Whole-of-Market Comparison',
+    description: 'We benchmark your lender’s product transfer rates against external remortgage deals so you never overpay for convenience.',
+  },
+  {
+    title: 'No Valuation or Legal Fees',
+    description: 'Product transfers typically avoid property valuations and solicitor fees, keeping switching costs low.',
+  },
+  {
+    title: 'Ideal for Changed Circumstances',
+    description: 'If your income has changed or you have recently become self-employed, a product transfer can be a practical route.',
+  },
+];
+
+const faqItems = [
+  {
+    question: 'What is a mortgage product transfer?',
+    answer: 'A product transfer is when you switch to a new mortgage rate with your existing lender once your current deal ends, rather than moving your mortgage to a different lender.',
+  },
+  {
+    question: 'Is a product transfer cheaper than remortgaging?',
+    answer: 'Not always. While a product transfer avoids legal and valuation fees, another lender may offer a lower interest rate that saves more overall. We compare both options side by side for you.',
+  },
+  {
+    question: 'Can I do a product transfer if I want to borrow more money?',
+    answer: 'Usually, a straight product transfer only covers your existing loan balance. If you need additional borrowing, we can explore a further advance with your current lender or a full remortgage.',
+  },
+];
+---
+
+<ServicePage
+  title="Product Transfer Mortgages"
+  subtitle="Compare your existing lender’s retention rates against the wider market before you switch."
+  heroIntro="A product transfer can be a quick, low-hassle way to secure a new rate with your current lender—but it isn’t always the cheapest option. We compare your lender’s transfer deals against the whole UK market so you can make an informed choice. Your home may be repossessed if you do not keep up repayments on your mortgage."
+  category="Product Transfers"
+  keyBenefits={keyBenefits}
+  faqItems={faqItems}
+  seoTitle="Product Transfer Mortgages | Asset 11"
+  seoDescription="Independent advice on UK mortgage product transfers. We benchmark your current lender's retention rates against the whole market."
+/>

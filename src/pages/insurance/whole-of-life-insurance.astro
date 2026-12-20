@@ -1,0 +1,60 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+
+const keyBenefits = [
+  {
+    title: 'Guaranteed Lifelong Cover',
+    description:
+      'Unlike term insurance, a whole of life policy has no fixed end date—it is guaranteed to pay out whenever you pass away, provided premiums are maintained.',
+  },
+  {
+    title: 'Inheritance Tax (IHT) Planning',
+    description:
+      'Commonly used to provide a tax-free lump sum that helps your beneficiaries pay an Inheritance Tax bill without having to sell family assets.',
+  },
+  {
+    title: 'Guaranteed Premium Options',
+    description:
+      'Lock in fixed monthly premiums that never increase, giving you certainty over the long-term cost of your cover.',
+  },
+  {
+    title: 'Leave a Legacy or Cover Final Expenses',
+    description:
+      'Ensure a guaranteed sum is left behind for your children, grandchildren, or a chosen charity, or to cover funeral and estate costs.',
+  },
+  {
+    title: 'Written in Trust for Fast Payouts',
+    description:
+      'Placing your whole of life policy in trust keeps the payout outside your estate for IHT purposes and avoids delays during probate.',
+  },
+];
+
+const faqItems = [
+  {
+    question: 'What is the difference between whole of life insurance and term life insurance?',
+    answer:
+      'Term life insurance only covers you for a set number of years and pays nothing if you outlive the term. Whole of life insurance covers you permanently and guarantees a payout whenever you die.',
+  },
+  {
+    question: 'How does whole of life insurance help with Inheritance Tax?',
+    answer:
+      'If your estate exceeds the UK Inheritance Tax threshold, your beneficiaries may face a 40% tax bill before probate is granted. A whole of life policy written in trust provides a dedicated, tax-free lump sum outside your estate to settle that bill.',
+  },
+  {
+    question: 'Are whole of life premiums more expensive than term cover?',
+    answer:
+      'Yes, because a payout is guaranteed rather than conditional on dying within a set term. Starting cover earlier in life helps keep guaranteed monthly premiums significantly lower.',
+  },
+];
+---
+
+<ServicePage
+  title="Whole of Life Insurance"
+  subtitle="Permanent life cover that guarantees a payout whenever you pass away."
+  heroIntro="Whole of life insurance provides lifelong peace of mind—whether you want to leave a guaranteed legacy for your family or fund an expected Inheritance Tax liability."
+  category="Protection & Insurance"
+  keyBenefits={keyBenefits}
+  faqItems={faqItems}
+  seoTitle="Whole of Life Insurance UK | Asset 11"
+  seoDescription="Guaranteed lifelong protection and Inheritance Tax planning with UK whole of life insurance. Independent advice from Asset 11."
+/>

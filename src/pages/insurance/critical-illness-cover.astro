@@ -1,0 +1,70 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+
+const keyBenefits = [
+  {
+    title: 'Tax-Free Lump Sum Payout',
+    description:
+      'Receive a one-off, tax-free payment if you are diagnosed with a specified serious illness, helping you focus on recovery without financial strain.',
+  },
+  {
+    title: 'Comprehensive Condition Coverage',
+    description:
+      'Covers major conditions such as cancer, heart attack, and stroke, with many UK policies covering 40+ to 100+ defined illnesses.',
+  },
+  {
+    title: 'Partial Payments for Less Severe Conditions',
+    description:
+      'Many modern policies pay out a smaller percentage for early-stage or less severe conditions without ending your main cover.',
+  },
+  {
+    title: 'Built-In Children’s Cover',
+    description:
+      'Most UK critical illness policies include children’s critical illness cover as standard, providing extra support if your child falls seriously ill.',
+  },
+  {
+    title: 'Standalone or Combined with Life Cover',
+    description:
+      'Take out critical illness cover on its own or combine it with life insurance for streamlined protection and potential cost savings.',
+  },
+  {
+    title: 'Flexible Use of Funds',
+    description:
+      'Use the payout however you need—whether to pay off your mortgage, cover private treatment, adapt your home, or replace lost income.',
+  },
+];
+
+const faqItems = [
+  {
+    question: 'What conditions does critical illness cover typically include?',
+    answer:
+      'The core conditions covered by almost all UK insurers are cancer, heart attack, and stroke, which account for the majority of claims. Comprehensive policies also cover dozens of other conditions such as multiple sclerosis, Parkinson’s disease, and major organ transplants.',
+  },
+  {
+    question: 'Is it better to combine life insurance and critical illness cover?',
+    answer:
+      'Combining them into one policy is usually cheaper than buying two separate policies, though it typically only pays out once. If you want both a critical illness payout and a separate life insurance payout, standalone policies may be more suitable.',
+  },
+  {
+    question: 'How much critical illness cover do I need?',
+    answer:
+      'Many homeowners choose enough cover to clear their mortgage, plus an additional buffer—often 1 to 2 years’ salary—to cover living expenses, treatment costs, or time off work.',
+  },
+  {
+    question: 'Will my premiums stay the same?',
+    answer:
+      'You can choose guaranteed premiums, which remain fixed for the life of the policy, or reviewable premiums, which start lower but can increase over time. We help you compare both options clearly.',
+  },
+];
+---
+
+<ServicePage
+  title="Critical Illness Cover"
+  subtitle="A tax-free lump sum to support you and your family if you are diagnosed with a serious medical condition."
+  heroIntro="A serious illness can affect your ability to work and your household finances. We help you compare policy definitions across UK insurers so you get meaningful cover that pays out when it matters most."
+  category="Protection & Insurance"
+  keyBenefits={keyBenefits}
+  faqItems={faqItems}
+  seoTitle="Critical Illness Cover | Asset 11"
+  seoDescription="Compare UK critical illness cover with Asset 11. Receive a tax-free lump sum on diagnosis of a specified serious illness to protect your home and income."
+/>

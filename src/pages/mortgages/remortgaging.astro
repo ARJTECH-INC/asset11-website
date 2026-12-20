@@ -1,0 +1,48 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+
+const keyBenefits = [
+  {
+    title: 'Avoid the Standard Variable Rate (SVR)',
+    description: 'Lock in a competitive new fixed or tracker rate before your existing deal expires and your payments jump.',
+  },
+  {
+    title: 'Early Rate Reservation',
+    description: 'Many UK lenders allow you to secure a new remortgage rate up to 6 months in advance, protecting you against rate rises.',
+  },
+  {
+    title: 'Capital Raising Options',
+    description: 'Release equity for home improvements, debt consolidation, or major life expenses, subject to affordability and lender criteria.',
+  },
+  {
+    title: 'Free Valuation & Legal Packages',
+    description: 'We factor in remortgage incentives—such as free standard valuations and assisted legals—to compare true overall cost.',
+  },
+];
+
+const faqItems = [
+  {
+    question: 'When should I start looking to remortgage?',
+    answer: 'Ideally 3 to 6 months before your current fixed or tracker deal ends. This gives enough time to compare the market, complete underwriting, and switch seamlessly without paying your lender’s SVR.',
+  },
+  {
+    question: 'Will I have to pay an Early Repayment Charge (ERC)?',
+    answer: 'If you switch lenders before your current tie-in period ends, an ERC usually applies. We check your existing terms and time your completion for the day after your tie-in expires whenever possible.',
+  },
+  {
+    question: 'Can I borrow more when I remortgage?',
+    answer: 'Yes, subject to sufficient equity in your property and passing the new lender’s affordability assessment. Common reasons include home renovations or consolidating existing debts—though securing previously unsecured debts against your home carries added risk.',
+  },
+];
+---
+
+<ServicePage
+  title="Remortgaging"
+  subtitle="Switch to a better-suited mortgage deal, reduce your monthly payments, or raise capital."
+  heroIntro="When your introductory mortgage rate ends, moving onto a lender’s Standard Variable Rate can be costly. We compare remortgage deals across the UK market against your existing lender’s retention options to find the most cost-effective path. Your home may be repossessed if you do not keep up repayments on your mortgage."
+  category="Remortgaging"
+  keyBenefits={keyBenefits}
+  faqItems={faqItems}
+  seoTitle="Remortgaging Advice | Asset 11"
+  seoDescription="Compare UK remortgage deals 3–6 months before your current rate ends. Avoid Standard Variable Rates with independent advice from Asset 11."
+/>

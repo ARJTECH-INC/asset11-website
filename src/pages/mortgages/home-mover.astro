@@ -1,0 +1,48 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+
+const keyBenefits = [
+  {
+    title: 'Porting vs. New Mortgage Analysis',
+    description: 'We calculate whether porting your existing mortgage rate or switching to a new lender is more cost-effective—factoring in any Early Repayment Charges.',
+  },
+  {
+    title: 'Chain & Timeline Coordination',
+    description: 'Experienced support to keep your mortgage offer aligned with your sale, purchase, and solicitor milestones.',
+  },
+  {
+    title: 'Additional Borrowing for Upsizing',
+    description: 'Assess your updated affordability and equity to fund a larger home or relocation.',
+  },
+  {
+    title: 'Stamp Duty (SDLT) Planning',
+    description: 'Clear guidance on residential Stamp Duty bands and how they affect your moving budget.',
+  },
+];
+
+const faqItems = [
+  {
+    question: 'Can I take my current mortgage with me when I move home?',
+    answer: 'Most UK mortgages are “portable”, meaning you can transfer your existing rate and balance to a new property, subject to the lender’s updated affordability and valuation checks. If you need to borrow more, the extra amount is usually taken on a separate sub-account.',
+  },
+  {
+    question: 'What if I am still in a fixed-rate tie-in period?',
+    answer: 'Porting your mortgage avoids paying an Early Repayment Charge (ERC) on your existing balance. However, if another lender’s rate is significantly lower, we will calculate whether paying the ERC to switch is worthwhile.',
+  },
+  {
+    question: 'How much deposit do I need as a home mover?',
+    answer: 'Your deposit typically comes from the equity built up in your current property, plus any additional savings. Having 15%–25% equity or more usually gives access to the most competitive rates.',
+  },
+];
+---
+
+<ServicePage
+  title="Home-Mover Mortgages"
+  subtitle="Seamless mortgage advice for upsizing, downsizing, or relocating across the UK."
+  heroIntro="Moving home involves balancing your current mortgage terms, property equity, and new purchase timeline. Whether you are porting an existing deal or starting fresh with a new lender, we help you structure the right mortgage for your next move. Your home may be repossessed if you do not keep up repayments on your mortgage."
+  category="Home Mover"
+  keyBenefits={keyBenefits}
+  faqItems={faqItems}
+  seoTitle="Home-Mover Mortgages | Asset 11"
+  seoDescription="UK home-mover mortgage advice. Compare porting your existing mortgage versus switching lenders when moving home."
+/>

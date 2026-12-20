@@ -1,0 +1,48 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+
+const keyBenefits = [
+  {
+    title: 'Specialist Adverse Credit Lenders',
+    description: 'Access intermediary-only lenders who look beyond automated credit scores and assess your individual circumstances.',
+  },
+  {
+    title: 'Support for CCJs, Defaults & Arrears',
+    description: 'Options available for applicants with historic or recent missed payments, defaults, County Court Judgements (CCJs), or satisfied IVAs.',
+  },
+  {
+    title: 'Protect Your Credit File',
+    description: 'We research lender criteria before submitting any application, avoiding unnecessary hard credit searches.',
+  },
+  {
+    title: 'Pathway Back to High-Street Rates',
+    description: 'We help you structure a short-to-medium-term deal with a clear plan to remortgage onto mainstream rates as your credit recovers.',
+  },
+];
+
+const faqItems = [
+  {
+    question: 'Can I get a UK mortgage with bad credit?',
+    answer: 'Yes, depending on the severity, recency, and value of the credit issues, as well as your deposit size. Specialist lenders consider applicants with missed payments, defaults, CCJs, or past debt management plans.',
+  },
+  {
+    question: 'How much deposit do I need for a bad credit mortgage?',
+    answer: 'While some lenders may consider a 10% deposit for minor historic issues, more recent or severe adverse credit typically requires a 15% to 25% deposit.',
+  },
+  {
+    question: 'Will a bad credit mortgage have a higher interest rate?',
+    answer: 'Usually yes, as specialist lenders price for higher perceived risk. However, once your credit profile improves and the tie-in period ends, we can review your options to remortgage to a more competitive rate.',
+  },
+];
+---
+
+<ServicePage
+  title="Bad Credit Mortgages"
+  subtitle="Practical, non-judgemental mortgage advice for applicants with adverse or complex credit histories."
+  heroIntro="A past credit blip doesn’t have to stop you from buying a home or remortgaging. We work with specialist UK lenders who underwrite each case manually, helping you find a realistic route forward. Your home may be repossessed if you do not keep up repayments on your mortgage."
+  category="Specialist Lending"
+  keyBenefits={keyBenefits}
+  faqItems={faqItems}
+  seoTitle="Bad Credit Mortgages | Asset 11"
+  seoDescription="Specialist UK bad credit mortgage advice for applicants with CCJs, defaults, missed payments, or past IVAs."
+/>

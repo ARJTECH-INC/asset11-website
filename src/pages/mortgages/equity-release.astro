@@ -1,0 +1,52 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+
+const keyBenefits = [
+  {
+    title: 'Lifetime Mortgages & Drawdown',
+    description: 'Access tax-free cash from your home as a lump sum or flexible drawdown facility, with no requirement to make monthly repayments.',
+  },
+  {
+    title: 'Equity Release Council Standards',
+    description: 'We only recommend plans from Equity Release Council members, which include a No Negative Equity Guarantee and the right to remain in your home for life.',
+  },
+  {
+    title: 'Alternatives Considered First',
+    description: 'We always explore alternatives—such as downsizing, retirement interest-only (RIO) mortgages, or using existing savings—before recommending equity release.',
+  },
+  {
+    title: 'Family & Estate Planning',
+    description: 'Options to ring-fence a percentage of your property’s value for your beneficiaries or make voluntary partial repayments.',
+  },
+];
+
+const faqItems = [
+  {
+    question: 'Who is eligible for equity release (a lifetime mortgage)?',
+    answer: 'You must normally be a UK homeowner aged 55 or over (for joint applications, the youngest applicant must be 55+), with a property meeting lender minimum value and construction criteria.',
+  },
+  {
+    question: 'Will I still own my home with a lifetime mortgage?',
+    answer: 'Yes. With a lifetime mortgage, you retain full legal ownership of your home and have the right to live there for life or until you move into permanent long-term care.',
+  },
+  {
+    question: 'How does compound interest affect my estate?',
+    answer: 'If you choose not to make monthly interest payments, the interest rolls up and compounds over time, which reduces the remaining equity in your home and the value of your estate. Many modern plans allow voluntary penalty-free repayments to manage this.',
+  },
+  {
+    question: 'Could equity release affect my means-tested benefits?',
+    answer: 'Yes. Releasing a lump sum or holding additional cash savings can affect your entitlement to means-tested state benefits such as Pension Credit or Council Tax Support. We assess this carefully during your advice process.',
+  },
+];
+---
+
+<ServicePage
+  title="Equity Release & Lifetime Mortgages"
+  subtitle="Carefully regulated later-life advice to help homeowners aged 55+ unlock property wealth."
+  heroIntro="A lifetime mortgage is a long-term loan secured against your home. Equity release will reduce the value of your estate and may affect your entitlement to means-tested benefits. We provide clear, FCA-regulated advice and always consider alternatives before recommending a plan."
+  category="Later Life Lending"
+  keyBenefits={keyBenefits}
+  faqItems={faqItems}
+  seoTitle="Equity Release & Lifetime Mortgages | Asset 11"
+  seoDescription="FCA-regulated UK equity release and lifetime mortgage advice for homeowners aged 55+. Understand compound interest, estate impact, and alternatives."
+/>

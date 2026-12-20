@@ -1,0 +1,595 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Mortgage Calculators | Asset 11"
+  description="Free UK mortgage calculators: estimate your monthly repayments, how much you can borrow, and UK Stamp Duty (SDLT) in seconds."
+>
+  <!-- Hero Section -->
+  <section class="bg-brand-forest text-white py-14 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center rounded-full bg-brand-forest-light px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-gold mb-4">
+          UK Mortgage Tools
+        </span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4">
+          Mortgage &amp; Stamp Duty Calculators
+        </h1>
+        <p class="text-base sm:text-lg text-gray-200 leading-relaxed">
+          Get instant, illustrative estimates for your monthly mortgage repayments, borrowing potential, and England &amp; Northern Ireland Stamp Duty Land Tax (SDLT).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculators Section -->
+  <section class="py-12 sm:py-16 bg-brand-surface flex-1">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Tab Navigation -->
+      <div
+        class="flex flex-wrap gap-2 sm:gap-3 mb-8 border-b border-gray-200 pb-4"
+        role="tablist"
+        aria-label="Mortgage Calculators"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-repayment"
+          id="tab-repayment"
+          data-tab="repayment"
+          class="calc-tab px-5 py-2.5 rounded-lg text-sm font-semibold transition-all cursor-pointer bg-brand-forest text-white shadow-xs"
+        >
+          Monthly Repayment
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-borrowing"
+          id="tab-borrowing"
+          data-tab="borrowing"
+          class="calc-tab px-5 py-2.5 rounded-lg text-sm font-semibold transition-all cursor-pointer bg-white text-brand-ink hover:bg-gray-100 border border-gray-200"
+        >
+          How Much Can I Borrow?
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-sdlt"
+          id="tab-sdlt"
+          data-tab="sdlt"
+          class="calc-tab px-5 py-2.5 rounded-lg text-sm font-semibold transition-all cursor-pointer bg-white text-brand-ink hover:bg-gray-100 border border-gray-200"
+        >
+          UK Stamp Duty (SDLT)
+        </button>
+      </div>
+
+      <!-- Calculator 1: Monthly Mortgage Repayment -->
+      <div
+        id="panel-repayment"
+        role="tabpanel"
+        aria-labelledby="tab-repayment"
+        class="calc-panel bg-white rounded-2xl shadow-sm border border-gray-200/80 p-6 sm:p-8"
+      >
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-brand-forest">Monthly Mortgage Repayment Calculator</h2>
+          <p class="text-sm text-brand-muted mt-1">
+            Estimate your monthly payments, total interest, and total amount repayable over your mortgage term.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Inputs -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="rep-price" class="block text-sm font-medium text-brand-ink mb-1.5">
+                  Property Price (£)
+                </label>
+                <div class="relative">
+                  <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-muted font-medium">£</span>
+                  <input
+                    type="number"
+                    id="rep-price"
+                    min="0"
+                    step="1000"
+                    value="350000"
+                    class="w-full rounded-lg border border-gray-300 pl-8 pr-4 py-2.5 text-brand-ink focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none transition"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="rep-deposit" class="block text-sm font-medium text-brand-ink mb-1.5">
+                  Deposit (£)
+                </label>
+                <div class="relative">
+                  <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-muted font-medium">£</span>
+                  <input
+                    type="number"
+                    id="rep-deposit"
+                    min="0"
+                    step="1000"
+                    value="52500"
+                    class="w-full rounded-lg border border-gray-300 pl-8 pr-4 py-2.5 text-brand-ink focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none transition"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="rep-rate" class="block text-sm font-medium text-brand-ink mb-1.5">
+                  Interest Rate (%)
+                </label>
+                <div class="relative">
+                  <input
+                    type="number"
+                    id="rep-rate"
+                    min="0"
+                    max="25"
+                    step="0.05"
+                    value="4.5"
+                    class="w-full rounded-lg border border-gray-300 pl-4 pr-9 py-2.5 text-brand-ink focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none transition"
+                  />
+                  <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-brand-muted font-medium">%</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="rep-term" class="block text-sm font-medium text-brand-ink mb-1.5">
+                  Mortgage Term (Years)
+                </label>
+                <input
+                  type="number"
+                  id="rep-term"
+                  min="1"
+                  max="40"
+                  step="1"
+                  value="25"
+                  class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-brand-ink focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none transition"
+                />
+              </div>
+            </div>
+
+            <div>
+              <span class="block text-sm font-medium text-brand-ink mb-2">Repayment Type</span>
+              <div class="inline-flex rounded-lg bg-brand-surface p-1 border border-gray-200">
+                <button
+                  type="button"
+                  id="rep-type-repayment"
+                  data-rep-type="repayment"
+                  class="rep-type-btn px-4 py-2 rounded-md text-sm font-semibold transition-all cursor-pointer bg-brand-forest text-white shadow-xs"
+                >
+                  Repayment
+                </button>
+                <button
+                  type="button"
+                  id="rep-type-interest"
+                  data-rep-type="interest-only"
+                  class="rep-type-btn px-4 py-2 rounded-md text-sm font-semibold transition-all cursor-pointer text-brand-muted hover:text-brand-ink"
+                >
+                  Interest-Only
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Results -->
+          <div class="lg:col-span-5 bg-brand-surface rounded-xl p-6 border border-gray-200/80 flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-brand-muted">Estimated Monthly Payment</p>
+              <p id="rep-out-monthly" class="text-4xl font-bold text-brand-forest mt-1">£1,653.17</p>
+              <p id="rep-out-loan" class="text-xs text-brand-muted mt-1">Loan amount: £297,500 (85% LTV)</p>
+            </div>
+
+            <dl class="mt-6 pt-6 border-t border-gray-200 space-y-3 text-sm">
+              <div class="flex items-center justify-between">
+                <dt class="text-brand-muted">Total Repayable</dt>
+                <dd id="rep-out-total" class="font-semibold text-brand-ink">£495,951</dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt class="text-brand-muted">Total Interest</dt>
+                <dd id="rep-out-interest" class="font-semibold text-brand-ink">£198,451</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calculator 2: How Much Can I Borrow? -->
+      <div
+        id="panel-borrowing"
+        role="tabpanel"
+        aria-labelledby="tab-borrowing"
+        class="calc-panel hidden bg-white rounded-2xl shadow-sm border border-gray-200/80 p-6 sm:p-8"
+      >
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-brand-forest">How Much Can I Borrow?</h2>
+          <p class="text-sm text-brand-muted mt-1">
+            Estimate your potential UK mortgage borrowing range based on 4.5x to 5x annual income, adjusted for monthly debt commitments.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Inputs -->
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <label for="bor-income1" class="block text-sm font-medium text-brand-ink mb-1.5">
+                Applicant 1 Annual Income (£)
+              </label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-muted font-medium">£</span>
+                <input
+                  type="number"
+                  id="bor-income1"
+                  min="0"
+                  step="1000"
+                  value="50000"
+                  class="w-full rounded-lg border border-gray-300 pl-8 pr-4 py-2.5 text-brand-ink focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none transition"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="bor-income2" class="block text-sm font-medium text-brand-ink mb-1.5">
+                Applicant 2 Annual Income (£) <span class="text-brand-muted font-normal">(optional)</span>
+              </label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-muted font-medium">£</span>
+                <input
+                  type="number"
+                  id="bor-income2"
+                  min="0"
+                  step="1000"
+                  value="35000"
+                  class="w-full rounded-lg border border-gray-300 pl-8 pr-4 py-2.5 text-brand-ink focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none transition"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="bor-debt" class="block text-sm font-medium text-brand-ink mb-1.5">
+                Monthly Debt Commitments (£)
+              </label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-muted font-medium">£</span>
+                <input
+                  type="number"
+                  id="bor-debt"
+                  min="0"
+                  step="50"
+                  value="250"
+                  class="w-full rounded-lg border border-gray-300 pl-8 pr-4 py-2.5 text-brand-ink focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none transition"
+                />
+              </div>
+              <p class="text-xs text-brand-muted mt-1.5">
+                Include loans, car finance, credit card minimum payments, and childcare commitments.
+              </p>
+            </div>
+          </div>
+
+          <!-- Results -->
+          <div class="lg:col-span-5 bg-brand-surface rounded-xl p-6 border border-gray-200/80 flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-brand-muted">Estimated Borrowing Range</p>
+              <p id="bor-out-range" class="text-3xl sm:text-4xl font-bold text-brand-forest mt-1">
+                £369,000 – £410,000
+              </p>
+              <p class="text-xs text-brand-muted mt-2">
+                Based on 4.5x – 5x net annualised income.
+              </p>
+            </div>
+
+            <dl class="mt-6 pt-6 border-t border-gray-200 space-y-3 text-sm">
+              <div class="flex items-center justify-between">
+                <dt class="text-brand-muted">Combined Annual Income</dt>
+                <dd id="bor-out-income" class="font-semibold text-brand-ink">£85,000</dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt class="text-brand-muted">Annualised Debt Commitments</dt>
+                <dd id="bor-out-debt" class="font-semibold text-brand-ink">£3,000</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calculator 3: UK Stamp Duty (SDLT) -->
+      <div
+        id="panel-sdlt"
+        role="tabpanel"
+        aria-labelledby="tab-sdlt"
+        class="calc-panel hidden bg-white rounded-2xl shadow-sm border border-gray-200/80 p-6 sm:p-8"
+      >
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-brand-forest">UK Stamp Duty (SDLT) Calculator</h2>
+          <p class="text-sm text-brand-muted mt-1">
+            Calculate Stamp Duty Land Tax for residential properties in England and Northern Ireland.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Inputs -->
+          <div class="lg:col-span-6 space-y-5">
+            <div>
+              <label for="sdlt-price" class="block text-sm font-medium text-brand-ink mb-1.5">
+                Property Price (£)
+              </label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-muted font-medium">£</span>
+                <input
+                  type="number"
+                  id="sdlt-price"
+                  min="0"
+                  step="1000"
+                  value="350000"
+                  class="w-full rounded-lg border border-gray-300 pl-8 pr-4 py-2.5 text-brand-ink focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none transition"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="sdlt-buyer" class="block text-sm font-medium text-brand-ink mb-1.5">
+                Buyer Type
+              </label>
+              <select
+                id="sdlt-buyer"
+                class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-brand-ink bg-white focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none transition"
+              >
+                <option value="first-time">First-Time Buyer</option>
+                <option value="home-mover" selected>Moving Home</option>
+                <option value="additional">Additional Property / Buy-to-Let</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Results -->
+          <div class="lg:col-span-6 bg-brand-surface rounded-xl p-6 border border-gray-200/80">
+            <div class="flex items-baseline justify-between gap-4">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-brand-muted">Estimated Stamp Duty</p>
+                <p id="sdlt-out-tax" class="text-4xl font-bold text-brand-forest mt-1">£7,500</p>
+              </div>
+              <div class="text-right">
+                <p class="text-xs font-semibold uppercase tracking-wider text-brand-muted">Effective Rate</p>
+                <p id="sdlt-out-rate" class="text-lg font-bold text-brand-ink mt-1">2.14%</p>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-gray-200">
+              <p class="text-xs font-semibold uppercase tracking-wider text-brand-muted mb-2.5">Band Breakdown</p>
+              <div id="sdlt-out-breakdown" class="space-y-2 text-xs sm:text-sm text-brand-ink"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FCA Disclaimer & CTA -->
+      <div class="mt-10 bg-white rounded-2xl border border-gray-200/80 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-wider text-brand-muted mb-1">Important Information</p>
+          <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
+            <strong>FCA Disclaimer:</strong> The figures provided by these calculators are for illustrative estimates only and do not constitute a formal mortgage offer or financial advice. Actual borrowing amounts, interest rates, and Stamp Duty liabilities depend on your individual circumstances, lender criteria, and current HMRC rules. Your home may be repossessed if you do not keep up repayments on your mortgage.
+          </p>
+        </div>
+        <a
+          href="/asset11-website/contact/"
+          class="shrink-0 inline-flex items-center justify-center rounded-lg bg-brand-green px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-brand-green-hover transition-colors"
+        >
+          Speak to an Adviser
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const gbp0 = new Intl.NumberFormat('en-GB', {
+    style: 'currency',
+    currency: 'GBP',
+    maximumFractionDigits: 0,
+  });
+
+  const gbp2 = new Intl.NumberFormat('en-GB', {
+    style: 'currency',
+    currency: 'GBP',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
+  // Tab switching
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.calc-tab');
+  const panels = document.querySelectorAll<HTMLElement>('.calc-panel');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+      tabs.forEach((t) => {
+        const active = t.dataset.tab === target;
+        t.setAttribute('aria-selected', String(active));
+        t.classList.toggle('bg-brand-forest', active);
+        t.classList.toggle('text-white', active);
+        t.classList.toggle('shadow-xs', active);
+        t.classList.toggle('bg-white', !active);
+        t.classList.toggle('text-brand-ink', !active);
+        t.classList.toggle('hover:bg-gray-100', !active);
+        t.classList.toggle('border', !active);
+        t.classList.toggle('border-gray-200', !active);
+      });
+
+      panels.forEach((panel) => {
+        panel.classList.toggle('hidden', panel.id !== `panel-${target}`);
+      });
+    });
+  });
+
+  // 1. Monthly Mortgage Repayment Calculator
+  let repaymentMode: 'repayment' | 'interest-only' = 'repayment';
+  const repPrice = document.getElementById('rep-price') as HTMLInputElement;
+  const repDeposit = document.getElementById('rep-deposit') as HTMLInputElement;
+  const repRate = document.getElementById('rep-rate') as HTMLInputElement;
+  const repTerm = document.getElementById('rep-term') as HTMLInputElement;
+  const repTypeBtns = document.querySelectorAll<HTMLButtonElement>('.rep-type-btn');
+
+  const repOutMonthly = document.getElementById('rep-out-monthly')!;
+  const repOutLoan = document.getElementById('rep-out-loan')!;
+  const repOutTotal = document.getElementById('rep-out-total')!;
+  const repOutInterest = document.getElementById('rep-out-interest')!;
+
+  function calculateRepayment() {
+    const price = Math.max(0, Number(repPrice.value) || 0);
+    const deposit = Math.max(0, Number(repDeposit.value) || 0);
+    const loan = Math.max(0, price - deposit);
+    const annualRate = Math.max(0, Number(repRate.value) || 0);
+    const years = Math.max(1, Number(repTerm.value) || 1);
+    const months = years * 12;
+    const monthlyRate = annualRate / 100 / 12;
+
+    let monthlyPayment = 0;
+    let totalRepayable = 0;
+    let totalInterest = 0;
+
+    if (loan > 0) {
+      if (repaymentMode === 'interest-only') {
+        monthlyPayment = loan * monthlyRate;
+        totalInterest = monthlyPayment * months;
+        totalRepayable = loan + totalInterest;
+      } else {
+        if (monthlyRate === 0) {
+          monthlyPayment = loan / months;
+        } else {
+          const factor = Math.pow(1 + monthlyRate, months);
+          monthlyPayment = (loan * (monthlyRate * factor)) / (factor - 1);
+        }
+        totalRepayable = monthlyPayment * months;
+        totalInterest = Math.max(0, totalRepayable - loan);
+      }
+    }
+
+    const ltv = price > 0 ? Math.round((loan / price) * 100) : 0;
+    repOutMonthly.textContent = gbp2.format(monthlyPayment);
+    repOutLoan.textContent = `Loan amount: ${gbp0.format(loan)} (${ltv}% LTV)`;
+    repOutTotal.textContent = gbp0.format(totalRepayable);
+    repOutInterest.textContent = gbp0.format(totalInterest);
+  }
+
+  repTypeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      repaymentMode = btn.dataset.repType === 'interest-only' ? 'interest-only' : 'repayment';
+      repTypeBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('bg-brand-forest', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('shadow-xs', active);
+        b.classList.toggle('text-brand-muted', !active);
+        b.classList.toggle('hover:text-brand-ink', !active);
+      });
+      calculateRepayment();
+    });
+  });
+
+  [repPrice, repDeposit, repRate, repTerm].forEach((el) =>
+    el.addEventListener('input', calculateRepayment)
+  );
+  calculateRepayment();
+
+  // 2. How Much Can I Borrow? Calculator
+  const borIncome1 = document.getElementById('bor-income1') as HTMLInputElement;
+  const borIncome2 = document.getElementById('bor-income2') as HTMLInputElement;
+  const borDebt = document.getElementById('bor-debt') as HTMLInputElement;
+
+  const borOutRange = document.getElementById('bor-out-range')!;
+  const borOutIncome = document.getElementById('bor-out-income')!;
+  const borOutDebt = document.getElementById('bor-out-debt')!;
+
+  function calculateBorrowing() {
+    const inc1 = Math.max(0, Number(borIncome1.value) || 0);
+    const inc2 = Math.max(0, Number(borIncome2.value) || 0);
+    const monthlyDebt = Math.max(0, Number(borDebt.value) || 0);
+
+    const totalIncome = inc1 + inc2;
+    const annualDebt = monthlyDebt * 12;
+    const netIncome = Math.max(0, totalIncome - annualDebt);
+
+    const minBorrow = netIncome * 4.5;
+    const maxBorrow = netIncome * 5.0;
+
+    borOutRange.textContent = `${gbp0.format(minBorrow)} – ${gbp0.format(maxBorrow)}`;
+    borOutIncome.textContent = gbp0.format(totalIncome);
+    borOutDebt.textContent = gbp0.format(annualDebt);
+  }
+
+  [borIncome1, borIncome2, borDebt].forEach((el) =>
+    el.addEventListener('input', calculateBorrowing)
+  );
+  calculateBorrowing();
+
+  // 3. UK Stamp Duty (SDLT) Calculator (England & NI rates)
+  const sdltPrice = document.getElementById('sdlt-price') as HTMLInputElement;
+  const sdltBuyer = document.getElementById('sdlt-buyer') as HTMLSelectElement;
+  const sdltOutTax = document.getElementById('sdlt-out-tax')!;
+  const sdltOutRate = document.getElementById('sdlt-out-rate')!;
+  const sdltOutBreakdown = document.getElementById('sdlt-out-breakdown')!;
+
+  interface Band {
+    min: number;
+    max: number;
+    rate: number;
+    label: string;
+  }
+
+  function getSdltBands(price: number, buyerType: string): Band[] {
+    if (buyerType === 'first-time' && price <= 500000) {
+      return [
+        { min: 0, max: 300000, rate: 0, label: 'Up to £300,000 (0%)' },
+        { min: 300000, max: 500000, rate: 0.05, label: '£300,001 – £500,000 (5%)' },
+      ];
+    }
+
+    const surcharge = buyerType === 'additional' && price >= 40000 ? 0.05 : 0;
+    return [
+      { min: 0, max: 125000, rate: 0 + surcharge, label: `Up to £125,000 (${Math.round((0 + surcharge) * 100)}%)` },
+      { min: 125000, max: 250000, rate: 0.02 + surcharge, label: `£125,001 – £250,000 (${Math.round((0.02 + surcharge) * 100)}%)` },
+      { min: 250000, max: 925000, rate: 0.05 + surcharge, label: `£250,001 – £925,000 (${Math.round((0.05 + surcharge) * 100)}%)` },
+      { min: 925000, max: 1500000, rate: 0.1 + surcharge, label: `£925,001 – £1,500,000 (${Math.round((0.1 + surcharge) * 100)}%)` },
+      { min: 1500000, max: Infinity, rate: 0.12 + surcharge, label: `Over £1,500,000 (${Math.round((0.12 + surcharge) * 100)}%)` },
+    ];
+  }
+
+  function calculateSdlt() {
+    const price = Math.max(0, Number(sdltPrice.value) || 0);
+    const buyerType = sdltBuyer.value;
+    const bands = getSdltBands(price, buyerType);
+
+    let totalTax = 0;
+    const rows: string[] = [];
+
+    for (const band of bands) {
+      if (price > band.min) {
+        const taxable = Math.min(price, band.max) - band.min;
+        const tax = taxable * band.rate;
+        totalTax += tax;
+        rows.push(
+          `<div class="flex items-center justify-between"><span class="text-brand-muted">${band.label}</span><span class="font-medium">${gbp0.format(tax)}</span></div>`
+        );
+      }
+    }
+
+    if (rows.length === 0) {
+      rows.push('<div class="text-brand-muted">Enter a property price above £0 to see the breakdown.</div>');
+    }
+
+    const effectiveRate = price > 0 ? (totalTax / price) * 100 : 0;
+    sdltOutTax.textContent = gbp0.format(totalTax);
+    sdltOutRate.textContent = `${effectiveRate.toFixed(2)}%`;
+    sdltOutBreakdown.innerHTML = rows.join('');
+  }
+
+  sdltPrice.addEventListener('input', calculateSdlt);
+  sdltBuyer.addEventListener('change', calculateSdlt);
+  calculateSdlt();
+</script>
